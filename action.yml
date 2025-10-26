@@ -1,0 +1,22 @@
+name: '🌐 Omni Deploy Action'
+description: 'Secure, multi-cloud CI/CD deployment for static sites and infrastructure-as-code.'
+inputs:
+  provider:
+    description: 'Cloud provider (`aws`, `gcp`, `hetzner`)'
+    required: true
+  path:
+    description: 'Path to static site directory'
+    required: true
+  domain:
+    description: 'Custom domain (optional)'
+    required: false
+outputs:
+  url:
+    description: 'Public endpoint for deployed site'
+  deployment_id:
+    description: 'Unique hash of deployment plan'
+  provider:
+    description: 'Cloud provider used'
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
